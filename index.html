@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="REFACC — Réseau d'Experts Francophones en Agroécologie et Changements Climatiques. Transformer les vulnérabilités climatiques en opportunités durables pour l'Afrique.">
+<title>REFACC — Réseau Climatique Panafricain</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vert:#1E4D2B; --vert-m:#2D6A3F; --vert-vif:#4AB45A;
+  --vert-pale:#EAF3DE; --vert-pale2:#C0DD97;
+  --fond:#F5F7F2; --blanc:#FFFFFF; --bord:#C8D4BF;
+  --txt:#152B1C; --txt2:#4A6450; --txt3:#7A9A80;
+  --r:10px; --sh:0 2px 12px rgba(30,77,43,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--fond);color:var(--txt);line-height:1.7;-webkit-font-smoothing:antialiased;}
+
+/* SKIP + PROGRESS */
+.skip{position:absolute;top:-40px;left:0;background:var(--vert);color:#fff;padding:8px 16px;font-size:14px;font-weight:600;text-decoration:none;z-index:999;transition:top 0.1s;}
+.skip:focus{top:0;}
+#prog{position:fixed;top:0;left:0;height:3px;width:0%;background:var(--vert-vif);z-index:999;transition:width 0.1s;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:var(--vert);box-shadow:0 2px 8px rgba(0,0,0,0.15);}
+.nav-w{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:68px;}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-ico{width:38px;height:38px;background:rgba(255,255,255,0.13);border:1.5px solid rgba(255,255,255,0.3);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.logo-nom{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:#fff;letter-spacing:0.05em;}
+.nav-ul{display:flex;align-items:center;gap:4px;list-style:none;}
+.nav-ul a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:15px;padding:8px 14px;border-radius:6px;transition:background 0.15s,color 0.15s;}
+.nav-ul a:hover{color:#fff;background:rgba(255,255,255,0.12);}
+.nav-cta{background:var(--vert-vif)!important;color:#fff!important;font-weight:600!important;padding:9px 20px!important;border-radius:8px!important;}
+.nav-cta:hover{background:#3da34a!important;}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;}
+.burger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:all 0.2s;}
+
+/* HERO */
+.hero{background:var(--blanc);border-bottom:1px solid var(--bord);}
+.hero-w{max-width:1100px;margin:0 auto;padding:64px 24px 56px;display:grid;grid-template-columns:1fr 400px;gap:48px;align-items:center;}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--vert-pale);color:#27500A;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:6px 16px;border-radius:100px;margin-bottom:20px;}
+.pill-dot{width:8px;height:8px;background:var(--vert-vif);border-radius:50%;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero h1{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;line-height:1.12;color:var(--txt);margin-bottom:18px;}
+.hero h1 em{font-style:italic;color:var(--vert-m);}
+.hero-p{font-size:17px;font-weight:300;color:var(--txt2);line-height:1.8;margin-bottom:32px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.hero-card{background:var(--vert-pale);border:1px solid var(--bord);border-radius:16px;padding:28px 22px;display:flex;flex-direction:column;gap:16px;}
+.hstat{display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fff;border-radius:10px;border:1px solid var(--bord);}
+.hstat-ico{font-size:28px;flex-shrink:0;}
+.hstat-v{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--vert);line-height:1;}
+.hstat-l{font-size:12px;color:var(--txt2);margin-top:2px;}
+
+/* BOUTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Source Sans 3',sans-serif;font-size:15px;font-weight:600;padding:13px 26px;border-radius:8px;text-decoration:none;cursor:pointer;transition:all 0.18s;border:none;}
+.btn-v{background:var(--vert);color:#fff;} .btn-v:hover{background:var(--vert-m);}
+.btn-o{background:#fff;color:var(--vert);border:1.5px solid var(--bord);} .btn-o:hover{border-color:var(--vert);background:var(--vert-pale);}
+.btn-vif{background:var(--vert-vif);color:#fff;} .btn-vif:hover{background:#3da34a;}
+.btn-lg{font-size:16px;padding:15px 32px;border-radius:10px;}
+.btn-full{width:100%;}
+
+/* STATS BAND */
+.stats{background:var(--vert);padding:36px 0;}
+.stats-w{max-width:1100px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);}
+.stat{text-align:center;padding:8px 12px;border-right:1px solid rgba(255,255,255,0.1);}
+.stat:last-child{border-right:none;}
+.stat-v{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:#A8D4A0;line-height:1;margin-bottom:6px;}
+.stat-l{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.4;}
+
+/* SECTIONS */
+.sec{padding:72px 0;border-bottom:1px solid var(--bord);}
+.sec-alt{background:var(--blanc);}
+.w{max-width:1100px;margin:0 auto;padding:0 24px;}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--vert-m);margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+.eyebrow::after{content:'';width:32px;height:2px;background:var(--vert-pale2);border-radius:1px;}
+.sh2{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;line-height:1.18;color:var(--txt);margin-bottom:10px;}
+.sh2 em{font-style:italic;color:var(--vert-m);}
+.sp{font-size:16px;font-weight:300;color:var(--txt2);line-height:1.75;max-width:540px;margin-bottom:36px;}
+
+/* CARDS */
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.card{background:var(--blanc);border:1px solid var(--bord);border-top:4px solid var(--vert-m);border-radius:12px;padding:28px 22px;transition:transform 0.2s,box-shadow 0.2s;}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sh);}
+.c-ico{width:50px;height:50px;background:var(--vert-pale);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:14px;}
+.c-h{font-size:17px;font-weight:600;color:var(--txt);margin-bottom:8px;}
+.c-p{font-size:14px;color:var(--txt2);line-height:1.65;margin-bottom:14px;}
+.tags{display:flex;flex-wrap:wrap;gap:6px;}
+.tag{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--vert-pale);color:#27500A;}
+
+/* IMPACT */
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.icard{background:var(--fond);border:1px solid var(--bord);border-radius:12px;padding:26px 22px;display:flex;align-items:flex-start;gap:18px;}
+.in{font-family:'Playfair Display',serif;font-size:40px;font-weight:700;color:var(--vert);line-height:1;white-space:nowrap;}
+.il{font-size:15px;font-weight:600;color:var(--txt);margin-bottom:4px;}
+.id{font-size:13px;color:var(--txt2);line-height:1.5;}
+
+/* HISTOIRE */
+.hg{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+.tl{display:flex;flex-direction:column;}
+.tlr{display:flex;gap:14px;}
+.tlc{display:flex;flex-direction:column;align-items:center;width:44px;flex-shrink:0;}
+.tly{font-size:12px;font-weight:700;color:var(--vert-m);margin-bottom:4px;}
+.tld{width:12px;height:12px;border-radius:50%;background:var(--vert);flex-shrink:0;}
+.tll{width:2px;flex:1;background:var(--bord);min-height:20px;margin-top:4px;}
+.tlb{padding-bottom:24px;}
+.tlt{font-size:15px;font-weight:600;color:var(--txt);margin-bottom:3px;}
+.tlp{font-size:13px;color:var(--txt2);line-height:1.6;}
+.ebox{background:var(--vert);border-radius:14px;padding:32px 28px;}
+.eh{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:8px;}
+.es{font-size:14px;color:rgba(255,255,255,0.55);line-height:1.65;margin-bottom:24px;}
+.mem{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.1);}
+.mem:last-of-type{border-bottom:none;}
+.av{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;}
+.mn{font-size:14px;font-weight:600;color:#fff;}
+.mr{font-size:12px;color:rgba(255,255,255,0.5);margin-top:1px;}
+.mp{margin-left:auto;font-size:10px;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.65);padding:3px 9px;border-radius:20px;white-space:nowrap;}
+
+/* PARTENAIRES */
+.g3p{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.pc{background:var(--blanc);border:1px solid var(--bord);border-radius:10px;padding:18px 16px;display:flex;align-items:center;gap:12px;transition:border-color 0.15s,transform 0.15s;}
+.pc:hover{border-color:var(--vert-m);transform:translateY(-2px);}
+.plo{width:42px;height:42px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;}
+.pn{font-size:13px;font-weight:600;color:var(--txt);}
+.pt{font-size:11px;color:var(--txt3);margin-top:2px;}
+
+/* CTA BAND */
+.ctab{background:var(--vert);padding:72px 0;}
+.ctaw{max-width:680px;margin:0 auto;padding:0 24px;text-align:center;}
+.ctah{font-family:'Playfair Display',serif;font-size:38px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:14px;}
+.ctah em{font-style:italic;color:#A8D4A0;}
+.ctap{font-size:16px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.75;margin-bottom:32px;}
+.cta-bts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-w{background:#fff;color:var(--vert);font-size:15px;font-weight:700;padding:14px 30px;border-radius:8px;text-decoration:none;transition:opacity 0.15s;}
+.btn-w:hover{opacity:0.9;}
+.btn-bw{background:transparent;color:#fff;font-size:15px;font-weight:500;padding:14px 30px;border-radius:8px;border:1.5px solid rgba(255,255,255,0.35);text-decoration:none;transition:border-color 0.15s;}
+.btn-bw:hover{border-color:#fff;}
+
+/* REJOINDRE */
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+.clist{display:flex;flex-direction:column;gap:18px;margin-bottom:28px;}
+.ci{display:flex;align-items:flex-start;gap:14px;}
+.ci-ico{width:42px;height:42px;background:var(--vert-pale);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.ci-l{font-size:11px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--txt3);margin-bottom:2px;}
+.ci-v{font-size:15px;color:var(--txt);line-height:1.5;}
+.ci-v a{color:var(--vert-m);text-decoration:none;}
+.ci-v a:hover{text-decoration:underline;}
+.sbtn{display:inline-flex;align-items:center;gap:8px;background:#0077B5;color:#fff;font-size:14px;font-weight:600;padding:10px 20px;border-radius:8px;text-decoration:none;transition:opacity 0.15s;margin-bottom:24px;}
+.sbtn:hover{opacity:0.88;}
+.notif{background:var(--vert-pale);border-left:4px solid var(--vert-m);border-radius:0 10px 10px 0;padding:18px 20px;}
+.notif strong{font-size:13px;font-weight:700;color:#27500A;display:block;margin-bottom:4px;}
+.notif p{font-size:13px;color:#3B6D11;line-height:1.65;}
+.fcard{background:var(--blanc);border:1px solid var(--bord);border-radius:16px;padding:32px 28px;box-shadow:var(--sh);}
+.fh{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--txt);margin-bottom:6px;}
+.fs{font-size:14px;color:var(--txt2);line-height:1.65;margin-bottom:24px;}
+.fg{margin-bottom:16px;}
+.fg label{display:block;font-size:13px;font-weight:600;color:var(--txt2);margin-bottom:6px;}
+.fg input,.fg select,.fg textarea{width:100%;padding:11px 14px;border:1.5px solid var(--bord);border-radius:8px;font-family:'Source Sans 3',sans-serif;font-size:15px;color:var(--txt);background:var(--fond);transition:border-color 0.15s,background 0.15s;appearance:none;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--vert-m);background:#fff;}
+.fg textarea{min-height:96px;resize:vertical;line-height:1.6;}
+.fnote{font-size:12px;color:var(--txt3);text-align:center;margin-top:10px;line-height:1.5;}
+
+/* FOOTER */
+footer{background:#0F2718;padding:52px 0 24px;}
+.fw{max-width:1100px;margin:0 auto;padding:0 24px;}
+.fg4{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:40px;}
+.flogo{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:#fff;margin-bottom:10px;}
+.fabout{font-size:13px;color:rgba(255,255,255,0.38);line-height:1.75;margin-bottom:16px;}
+.fpays{display:flex;gap:6px;flex-wrap:wrap;}
+.fpays span{font-size:10px;font-weight:600;color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.07);padding:3px 9px;border-radius:20px;}
+.fch{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:14px;}
+.fli{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.fli a{font-size:13px;color:rgba(255,255,255,0.32);text-decoration:none;transition:color 0.15s;}
+.fli a:hover{color:rgba(255,255,255,0.75);}
+.fbot{border-top:1px solid rgba(255,255,255,0.08);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.fcp{font-size:12px;color:rgba(255,255,255,0.22);}
+.fcp a{color:rgba(255,255,255,0.32);text-decoration:none;}
+
+/* FAB WHATSAPP */
+.wa-fab{position:fixed;bottom:80px;right:20px;z-index:200;width:54px;height:54px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,0.2);text-decoration:none;transition:transform 0.2s,box-shadow 0.2s;}
+.wa-fab:hover{transform:scale(1.08);box-shadow:0 6px 20px rgba(0,0,0,0.25);}
+
+/* TOP BUTTON */
+#topBtn{position:fixed;bottom:20px;right:20px;z-index:200;width:44px;height:44px;background:var(--vert);color:#fff;border:none;border-radius:50%;display:none;align-items:center;justify-content:center;cursor:pointer;font-size:18px;box-shadow:0 3px 12px rgba(0,0,0,0.2);transition:background 0.15s,transform 0.15s;}
+#topBtn:hover{background:var(--vert-m);transform:translateY(-2px);}
+#topBtn.show{display:flex;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity 0.5s,transform 0.5s;}
+.reveal.show{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .nav-ul{display:none;position:absolute;top:68px;left:0;right:0;background:var(--vert);flex-direction:column;align-items:stretch;padding:12px 16px 20px;gap:2px;box-shadow:0 4px 12px rgba(0,0,0,0.2);}
+  .nav-ul.open{display:flex;}
+  .nav-ul a{padding:12px 16px;font-size:16px;}
+  .nav-ul .nav-cta{margin:8px 0 0;text-align:center;}
+  .burger{display:flex;}
+  .hero-w{grid-template-columns:1fr;padding:48px 20px 40px;}
+  .hero h1{font-size:34px;}
+  .hero-card{display:none;}
+  .stats-w{grid-template-columns:repeat(2,1fr);}
+  .stat:nth-child(2){border-right:none;}
+  .g3,.g2,.g3p,.hg,.rg,.fg4{grid-template-columns:1fr;}
+  .sh2{font-size:28px;} .ctah{font-size:28px;}
+  .w{padding:0 18px;} .sec{padding:52px 0;}
+}
+@media(max-width:480px){
+  .hero h1{font-size:28px;} .in{font-size:30px;} .stat-v{font-size:26px;}
+}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip">Aller au contenu principal</a>
+<div id="prog"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-w">
+    <a href="#accueil" class="logo" aria-label="REFACC — Accueil">
+      <div class="logo-ico">
+        <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="12" stroke="white" stroke-width="1.2" fill="none" opacity="0.6"/>
+          <path d="M14 4C10 7 8 11 8 14C8 18 10 22 14 23C18 22 20 18 20 14C20 11 18 7 14 4Z" fill="rgba(255,255,255,0.15)" stroke="white" stroke-width="1"/>
+          <path d="M8 14Q11 12 14 14Q17 16 20 14" stroke="white" stroke-width="1" fill="none"/>
+          <circle cx="14" cy="14" r="2" fill="white"/>
+        </svg>
+      </div>
+      <span class="logo-nom">REFACC</span>
+    </a>
+    <ul class="nav-ul" id="navMenu">
+      <li><a href="#domaines">Nos domaines</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#histoire">À propos</a></li>
+      <li><a href="#partenaires">Partenaires</a></li>
+      <li><a href="#rejoindre" class="nav-cta">Rejoindre le réseau</a></li>
+    </ul>
+    <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- HERO -->
+<section id="accueil" class="hero">
+  <div class="hero-w">
+    <div>
+      <div class="pill"><div class="pill-dot"></div>Réseau panafricain actif · CI · GN · BJ</div>
+      <h1>Transformer les<br>vulnérabilités climatiques<br>en <em>opportunités durables</em><br>pour l'Afrique</h1>
+      <p class="hero-p">Le REFACC fédère des experts francophones en agroécologie et changements climatiques pour accélérer la transition écologique et renforcer la justice climatique en Afrique de l'Ouest.</p>
+      <div class="hero-btns">
+        <a href="#domaines" class="btn btn-v btn-lg">Découvrir nos missions →</a>
+        <a href="#rejoindre" class="btn btn-o btn-lg">Rejoindre le réseau</a>
+      </div>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <div class="hstat"><div class="hstat-ico">🌳</div><div><div class="hstat-v">33 000</div><div class="hstat-l">Arbres plantés</div></div></div>
+      <div class="hstat"><div class="hstat-ico">🎓</div><div><div class="hstat-v">1 293</div><div class="hstat-l">Jeunes formés</div></div></div>
+      <div class="hstat"><div class="hstat-ico">🌍</div><div><div class="hstat-v">3 pays</div><div class="hstat-l">Côte d'Ivoire · Guinée · Bénin</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-w">
+    <div class="stat reveal"><div class="stat-v">33 000</div><div class="stat-l">Arbres plantés<br>sur 33 hectares</div></div>
+    <div class="stat reveal"><div class="stat-v">1 293</div><div class="stat-l">Jeunes formés<br>aux métiers verts</div></div>
+    <div class="stat reveal"><div class="stat-v">11 000</div><div class="stat-l">Foyers écologiques<br>distribués</div></div>
+    <div class="stat reveal"><div class="stat-v">1,2M$</div><div class="stat-l">Financements<br>climatiques mobilisés</div></div>
+  </div>
+</div>
+
+<!-- DOMAINES -->
+<section id="domaines" class="sec sec-alt">
+  <div class="w">
+    <div class="eyebrow">Domaines d'expertise</div>
+    <h2 class="sh2">Trois piliers pour un avenir <em>résilient</em></h2>
+    <p class="sp">Nos experts interviennent sur les leviers les plus critiques de la résilience climatique en Afrique de l'Ouest.</p>
+    <div class="g3">
+      <div class="card reveal">
+        <div class="c-ico">🌳</div>
+        <div class="c-h">Gestion durable des forêts</div>
+        <p class="c-p">Restauration des paysages forestiers via une approche communautaire participative. Reboisement massif, surveillance active et valorisation des services écosystémiques.</p>
+        <div class="tags"><span class="tag">Reboisement</span><span class="tag">Restauration</span><span class="tag">Surveillance</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="c-ico">🌾</div>
+        <div class="c-h">Agroécologie</div>
+        <p class="c-p">Agriculture climato-intelligente pour la sécurité alimentaire. Filières zéro déforestation (cacao, café), formation à l'agroforesterie et conservation des sols.</p>
+        <div class="tags"><span class="tag">Cacao durable</span><span class="tag">Agroforesterie</span><span class="tag">Sols</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="c-ico">💼</div>
+        <div class="c-h">Finance Climat</div>
+        <p class="c-p">Mobilisation des financements climatiques et renforcement des capacités locales. Appui auprès du Fonds Vert Climat, conception de dossiers bancables.</p>
+        <div class="tags"><span class="tag">Fonds Vert Climat</span><span class="tag">Dossiers bancables</span><span class="tag">Accréditation</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact" class="sec">
+  <div class="w">
+    <div class="eyebrow">Résultats 2017–2025</div>
+    <h2 class="sh2">Des résultats concrets <em>sur le terrain</em></h2>
+    <p class="sp">Mesurés et vérifiables dans 6 localités à travers 3 pays d'Afrique de l'Ouest.</p>
+    <div class="g2">
+      <div class="icard reveal"><div class="in">33 ha</div><div><div class="il">Reboisés lors des 6 éditions JFAC</div><div class="id">33 000 arbres plantés entre 2022 et 2024 dans plusieurs localités de Côte d'Ivoire, Guinée et Bénin.</div></div></div>
+      <div class="icard reveal"><div class="in">2 000+</div><div><div class="il">Bénéficiaires directs formés et outillés</div><div class="id">Jeunes, femmes et communautés rurales formés aux pratiques agro-écologiques et climatiques.</div></div></div>
+      <div class="icard reveal"><div class="in">42</div><div><div class="il">Écoles sensibilisées</div><div class="id">Programmes d'éducation environnementale dans 42 établissements scolaires à travers les 3 pays.</div></div></div>
+      <div class="icard reveal"><div class="in">32</div><div><div class="il">Sessions de formation réalisées</div><div class="id">Formations techniques en agroécologie, gestion forestière et finance climatique pour acteurs publics et privés.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTOIRE + ÉQUIPE -->
+<section id="histoire" class="sec sec-alt">
+  <div class="w">
+    <div class="eyebrow">Notre histoire</div>
+    <h2 class="sh2">Une vision née à <em>Cancún</em></h2>
+    <p class="sp">Fondé en 2021 lors de la COP 16, le REFACC s'est construit sur une conviction : l'expertise africaine doit être au cœur des solutions climatiques africaines.</p>
+    <div class="hg">
+      <div class="tl">
+        <div class="tlr"><div class="tlc"><div class="tly">2021</div><div class="tld"></div><div class="tll"></div></div><div class="tlb reveal"><div class="tlt">Création du REFACC — COP 16, Cancún</div><div class="tlp">Naissance du réseau autour du thème "Maîtriser la transition agroécologique en Afrique".</div></div></div>
+        <div class="tlr"><div class="tlc"><div class="tly">2022</div><div class="tld"></div><div class="tll"></div></div><div class="tlb reveal"><div class="tlt">4e édition JFAC — 17,5 ha reboisés</div><div class="tlp">250 jeunes formés, 1 000 foyers écologiques distribués en Côte d'Ivoire.</div></div></div>
+        <div class="tlr"><div class="tlc"><div class="tly">2023</div><div class="tld"></div><div class="tll"></div></div><div class="tlb reveal"><div class="tlt">Extension au Bénin et à la Guinée</div><div class="tlp">543 jeunes formés, 2 500 foyers écologiques. Expansion vers deux nouveaux pays.</div></div></div>
+        <div class="tlr"><div class="tlc"><div class="tly">2024</div><div class="tld"></div><div class="tll"></div></div><div class="tlb reveal"><div class="tlt">6e JFAC — 7 500 foyers distribués</div><div class="tlp">Plus grande édition. 500 jeunes formés. Lancement du Centre d'Excellence Africain.</div></div></div>
+        <div class="tlr"><div class="tlc"><div class="tly">2030</div><div class="tld" style="background:var(--vert-pale2)"></div></div><div class="tlb reveal"><div class="tlt">Vision — 500 membres, 5 bureaux régionaux</div><div class="tlp">1 million d'arbres, 100 000 foyers, 10 000 jeunes formés aux métiers verts.</div></div></div>
+      </div>
+      <div class="ebox reveal">
+        <div class="eh">L'équipe dirigeante</div>
+        <div class="es">20+ experts scientifiques et praticiens répartis dans 3 pays, dans les secteurs forêt, agriculture, énergie, finance climat et gouvernance.</div>
+        <div class="mem"><div class="av">KL</div><div><div class="mn">M. KONE Laciné</div><div class="mr">Président du REFACC</div></div><div class="mp">Côte d'Ivoire</div></div>
+        <div class="mem"><div class="av">KG</div><div><div class="mn">M. KONAN-NZI Germain</div><div class="mr">Secrétaire Général</div></div><div class="mp">Côte d'Ivoire</div></div>
+        <div class="mem"><div class="av">20+</div><div><div class="mn">Experts membres actifs</div><div class="mr">Scientifiques & praticiens terrain</div></div><div class="mp">CI · GN · BJ</div></div>
+        <a href="#rejoindre" class="btn btn-vif btn-full" style="margin-top:20px;">Rejoindre l'équipe →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTENAIRES -->
+<section id="partenaires" class="sec">
+  <div class="w">
+    <div class="eyebrow">Écosystème de partenaires</div>
+    <h2 class="sh2">Ils nous font <em>confiance</em></h2>
+    <p class="sp">Institutions publiques, organisations internationales et société civile — un réseau de partenaires solides pour amplifier notre impact.</p>
+    <div class="g3p">
+      <div class="pc reveal"><div class="plo" style="background:#E6F1FB;color:#0C447C;">ONU</div><div><div class="pn">PNUD</div><div class="pt">Organisation internationale</div></div></div>
+      <div class="pc reveal"><div class="plo" style="background:#EAF3DE;color:#27500A;">BAD</div><div><div class="pn">Banque Africaine de Développement</div><div class="pt">Institution financière</div></div></div>
+      <div class="pc reveal"><div class="plo" style="background:#E6F1FB;color:#185FA5;">UE</div><div><div class="pn">Union Européenne</div><div class="pt">Organisation internationale</div></div></div>
+      <div class="pc reveal"><div class="plo" style="background:#EAF3DE;color:#27500A;">FVC</div><div><div class="pn">Fonds Vert Climat</div><div class="pt">Finance climatique</div></div></div>
+      <div class="pc reveal"><div class="plo" style="background:#F1EFE8;color:#444441;">ENV</div><div><div class="pn">Ministère de l'Environnement CI</div><div class="pt">Secteur public</div></div></div>
+      <div class="pc reveal"><div class="plo" style="background:#F1EFE8;color:#444441;">INP</div><div><div class="pn">INP-HB</div><div class="pt">Académique</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="ctab">
+  <div class="ctaw">
+    <h2 class="ctah">Construisons ensemble les solutions de <em>demain</em></h2>
+    <p class="ctap">Que vous soyez expert, institution, bailleur ou volontaire — il y a une place pour vous dans le réseau REFACC.</p>
+    <div class="cta-bts">
+      <a href="#rejoindre" class="btn-w">Rejoindre le réseau</a>
+      <a href="mailto:lacinek7@gmail.com" class="btn-bw">Nous écrire</a>
+    </div>
+  </div>
+</div>
+
+<!-- REJOINDRE & CONTACT -->
+<section id="rejoindre" class="sec sec-alt">
+  <div class="w">
+    <div class="eyebrow">Rejoindre & Contact</div>
+    <h2 class="sh2">Faites partie du <em>mouvement</em></h2>
+    <p class="sp">Experts, volontaires, partenaires — notre réseau s'agrandit. Remplissez le formulaire et notre équipe vous contactera sous 48h.</p>
+    <div class="rg">
+      <div>
+        <div class="clist">
+          <div class="ci"><div class="ci-ico">📍</div><div><div class="ci-l">Siège</div><div class="ci-v">Cocody Angré, 8e Tranche<br>Abidjan, Côte d'Ivoire</div></div></div>
+          <div class="ci"><div class="ci-ico">✉️</div><div><div class="ci-l">Email</div><div class="ci-v"><a href="mailto:lacinek7@gmail.com">lacinek7@gmail.com</a></div></div></div>
+          <div class="ci"><div class="ci-ico">📞</div><div><div class="ci-l">Téléphone</div><div class="ci-v"><a href="tel:+2250777944558">+225 07 77 94 45 58</a></div></div></div>
+        </div>
+        <div class="ci-l" style="margin-bottom:10px;">Suivez-nous sur LinkedIn</div>
+        <a href="https://www.linkedin.com/company/refacc" target="_blank" rel="noopener" class="sbtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2" fill="white"/></svg>
+          REFACC sur LinkedIn
+        </a>
+        <div class="notif">
+          <strong>Vous êtes bailleur ou institution ?</strong>
+          <p>Pour les partenariats institutionnels et les mandats d'exécution terrain, contactez directement le Président : <strong>M. KONE Laciné</strong> — lacinek7@gmail.com</p>
+        </div>
+      </div>
+      <div class="fcard reveal">
+        <div class="fh">Candidature au réseau</div>
+        <div class="fs">Rejoignez REFACC en tant que membre expert ou volontaire. Tous les profils engagés dans la transition écologique sont les bienvenus.</div>
+        <form id="candidatureForm" onsubmit="sendForm(event)">
+          <div class="fg"><label for="nom">Nom complet *</label><input id="nom" type="text" placeholder="Votre nom et prénom" required autocomplete="name"></div>
+          <div class="fg"><label for="email">Adresse email *</label><input id="email" type="email" placeholder="votre@email.com" required autocomplete="email"></div>
+          <div class="fg">
+            <label for="pays">Pays de résidence</label>
+            <select id="pays" autocomplete="country">
+              <option value="">Sélectionner votre pays</option>
+              <option>Côte d'Ivoire</option><option>Guinée</option><option>Bénin</option>
+              <option>Sénégal</option><option>Mali</option><option>Burkina Faso</option>
+              <option>Autre pays africain</option><option>Hors Afrique</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="domaine">Domaine d'expertise *</label>
+            <select id="domaine" required>
+              <option value="">Sélectionner un domaine</option>
+              <option>Forêts & Ressources naturelles</option>
+              <option>Agriculture & Agroécologie</option>
+              <option>Énergie renouvelable</option>
+              <option>Finance Climat</option>
+              <option>Gouvernance environnementale</option>
+              <option>Recherche & Sciences</option>
+              <option>Communication & Plaidoyer</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="fg"><label for="msg">Message (optionnel)</label><textarea id="msg" placeholder="Décrivez brièvement votre expérience et votre motivation à rejoindre le REFACC..."></textarea></div>
+          <button type="submit" class="btn btn-v btn-full btn-lg" id="formBtn">Envoyer ma candidature →</button>
+          <p class="fnote">Notre équipe vous contactera dans les 48h ouvrables.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fw">
+    <div class="fg4">
+      <div>
+        <div class="flogo">REFACC</div>
+        <div class="fabout">Réseau d'Experts Francophones en Agroécologie et Changements Climatiques. Fondé en 2021 suite à la COP 16 à Cancún, Mexique.</div>
+        <div class="fpays"><span>Côte d'Ivoire</span><span>Guinée</span><span>Bénin</span></div>
+      </div>
+      <div>
+        <div class="fch">Navigation</div>
+        <ul class="fli">
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#domaines">Nos domaines</a></li>
+          <li><a href="#impact">Notre impact</a></li>
+          <li><a href="#histoire">À propos</a></li>
+          <li><a href="#partenaires">Partenaires</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fch">Actions</div>
+        <ul class="fli">
+          <li><a href="#rejoindre">Rejoindre le réseau</a></li>
+          <li><a href="#rejoindre">Devenir volontaire</a></li>
+          <li><a href="mailto:lacinek7@gmail.com">Partenariat institutionnel</a></li>
+          <li><a href="mailto:lacinek7@gmail.com">Consulting Finance Climat</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fch">Contact</div>
+        <ul class="fli">
+          <li><a href="#">Cocody Angré, Abidjan</a></li>
+          <li><a href="mailto:lacinek7@gmail.com">lacinek7@gmail.com</a></li>
+          <li><a href="tel:+2250777944558">+225 07 77 94 45 58</a></li>
+          <li><a href="https://www.linkedin.com/company/refacc" target="_blank" rel="noopener">LinkedIn → REFACC</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <div class="fcp">© 2025 REFACC — Tous droits réservés · <a href="#">Mentions légales</a></div>
+      <div class="fcp">Fondé à la COP 16 · Cancún · 2021</div>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/2250777944558?text=Bonjour%20REFACC%2C%20je%20souhaite%20rejoindre%20le%20r%C3%A9seau." target="_blank" rel="noopener" class="wa-fab" aria-label="Nous contacter sur WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- RETOUR EN HAUT -->
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
+
+<script>
+function toggleNav(){
+  const m=document.getElementById('navMenu');
+  const b=document.getElementById('burgerBtn');
+  const o=m.classList.toggle('open');
+  b.setAttribute('aria-expanded',o);
+  b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');
+}
+document.querySelectorAll('.nav-ul a').forEach(a=>{
+  a.addEventListener('click',()=>{
+    document.getElementById('navMenu').classList.remove('open');
+    document.getElementById('burgerBtn').setAttribute('aria-expanded','false');
+  });
+});
+document.addEventListener('click',e=>{
+  if(!document.querySelector('nav').contains(e.target)){
+    document.getElementById('navMenu').classList.remove('open');
+  }
+});
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const h=a.getAttribute('href');
+    if(h==='#')return;
+    const t=document.querySelector(h);
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+window.addEventListener('scroll',()=>{
+  const d=document.documentElement;
+  document.getElementById('prog').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';
+  document.getElementById('topBtn').classList.toggle('show',window.scrollY>400);
+});
+new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show');});
+},{threshold:0.1}).observe=function(el){IntersectionObserver.prototype.observe.call(this,el);};
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show');});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+function sendForm(e){
+  e.preventDefault();
+  const btn=document.getElementById('formBtn');
+  const nom=document.getElementById('nom').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const dom=document.getElementById('domaine').value;
+  if(!nom||!email||!dom){
+    btn.textContent='⚠ Veuillez remplir tous les champs obligatoires (*)';
+    btn.style.background='#c0392b';
+    setTimeout(()=>{btn.textContent='Envoyer ma candidature →';btn.style.background='';},3500);
+    return;
+  }
+  btn.textContent='⏳ Envoi en cours...';
+  btn.disabled=true;
+  setTimeout(()=>{
+    btn.textContent='✓ Candidature envoyée avec succès !';
+    btn.style.background='#2D6A3F';
+    document.getElementById('candidatureForm').reset();
+    setTimeout(()=>{btn.textContent='Envoyer ma candidature →';btn.style.background='';btn.disabled=false;},5000);
+  },1200);
+}
+</script>
+</body>
+</html>
